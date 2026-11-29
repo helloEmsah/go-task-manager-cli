@@ -34,7 +34,8 @@ func main() {
 		printTasks(tasks)
 	case "add":
 		if len(os.Args) < 3 {
-			fmt.Fprintln(os.Stderr, "error:", err)
+			// fmt.Fprintln(os.Stderr, "error:", err)
+			fmt.Println("usage: task add <title>")
 			os.Exit(1)
 		}
 
@@ -42,6 +43,7 @@ func main() {
 		tasks, nextID = addTask(tasks, nextID, title)
 		err = saveTasks(tasksFile, tasks, nextID)
 		if err != nil {
+			fmt.Fprintln(os.Stderr, "error", err)
 			os.Exit(1)
 		}
 
